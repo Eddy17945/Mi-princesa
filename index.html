@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Mi Amor ❤️</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="styles/main.css" rel="stylesheet" />
+    <link href="styles/heart-lock.css" rel="stylesheet" />
+    <link href="styles/time-counter.css" rel="stylesheet" />
+    <link href="styles/image-carousel.css" rel="stylesheet" />
+    <link href="styles/love-letter.css" rel="stylesheet" />
+    <link href="styles/click-messages.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Pantalla de Bloqueo con Corazón-Candado Pixelado -->
+    <div id="lockScreen" class="lock-screen">
+      <div class="container text-center">
+        <h1 class="lock-title">Ingresa la fecha correcta...</h1>
+
+        <div class="heart-lock-pixel">
+          <div class="pixel-heart-lock"></div>
+          <div class="lock-numbers">
+            <div class="number-group">
+              <button class="number-btn" id="day1">0</button>
+              <button class="number-btn" id="day2">1</button>
+            </div>
+            <div class="number-separator">/</div>
+            <div class="number-group">
+              <button class="number-btn" id="month1">0</button>
+              <button class="number-btn" id="month2">3</button>
+            </div>
+            <div class="number-separator">/</div>
+            <div class="number-group">
+              <button class="number-btn" id="year1">0</button>
+              <button class="number-btn" id="year2">0</button>
+              <button class="number-btn" id="year3">0</button>
+              <button class="number-btn" id="year4">0</button>
+            </div>
+          </div>
+          <button id="unlockBtn" class="unlock-btn">🔓 DESBLOQUEAR</button>
+        </div>
+
+        <p class="lock-hint">💡 Pista: La fecha más especial del año para ti</p>
+      </div>
+    </div>
+
+    <!-- Contenido Principal (Oculto hasta desbloquear) -->
+    <div id="mainContent" class="main-content" style="display: none">
+      <!-- Sección 1: Tiempo Juntos -->
+      <section class="time-together-section">
+        <div class="container">
+          <h2 class="section-title">Nuestro Tiempo Juntos ❤️</h2>
+          <div class="time-display">
+            <div class="couple-silhouette">
+              <img
+                src="img/13.jpg"
+                alt="Nosotros"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  border-radius: 50%;
+                  object-fit: cover;
+                "
+              />
+            </div>
+            <div class="time-grid">
+              <div class="time-item">
+                <span class="time-number" id="years">2</span>
+                <span class="time-label">AÑOS</span>
+              </div>
+              <div class="time-item">
+                <span class="time-number" id="months">5</span>
+                <span class="time-label">MESES</span>
+              </div>
+              <div class="time-item">
+                <span class="time-number" id="days">12</span>
+                <span class="time-label">DÍAS</span>
+              </div>
+              <div class="time-item">
+                <span class="time-number" id="hours">8</span>
+                <span class="time-label">HORAS</span>
+              </div>
+              <div class="time-item">
+                <span class="time-number" id="minutes">32</span>
+                <span class="time-label">MINUTOS</span>
+              </div>
+              <div class="time-item">
+                <span class="time-number" id="seconds">15</span>
+                <span class="time-label">SEGUNDOS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección 2: Carrusel de Imágenes -->
+      <section class="images-section">
+        <div class="container">
+          <h2 class="section-title">Nuestros Momentos Especiales 📸</h2>
+          <div
+            id="memoryCarousel"
+            class="carousel slide"
+            data-bs-ride="carousel"
+          >
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <div class="memory-slide">
+                  <img
+                    src="img/1.jpg " 
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Desde aquel día...</h3>
+                    <p>Eres mi sueño hecho realidad</p>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/2.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Tú haces mi mundo brillar</h3>
+                    <p>Cada momento contigo es perfecto</p>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="img/3.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Nuestro amor crece cada día</h3>
+                    <p>Juntos para siempre</p>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/4.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Gracias por acompañarme en cada momento</h3>
+                    <p>Tu amor es un regalo </p>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/5.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Eres muy hermosa para mi </h3>
+                    <p>Te amo mucho Nicole</p>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/6.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Tú belleza me hace vivir cada días más</h3>
+                
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/7.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Gracias por ser mi inspiración</h3>
+                   
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/8.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Tu amor me impulsa a ser mejor</h3>
+                    <p>Cada momento contigo es un regalo</p>
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/9.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Me gusta verte entrenar cada vez que voy</h3>
+                    
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/10.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Gracias por ese momento especial</h3>
+                   
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/11.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Gracias por estar conmigo en todos lados</h3>
+                  
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/12.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Tu apoyo significas mucho para mí</h3>
+                   
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/13.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Cuando fuimos a comer kfc en Quito</h3>
+                    <p>Me gusto ese dia fue muy especial</p>
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/14.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Captada en camara </h3>
+                    <p>Tan linda</p>
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/16.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Ese dia posando a la fuerza jajaa</h3>
+                    <p>Me hiciste reir mucho</p>
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/17.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>La mas grosera jajaja</h3>
+                    <p>Me gusto estar ese dia contigo mi amor</p>
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/18.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Me siento como un bebe cada vez que estoy contigo</h3>
+                    
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/19.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Siempre me haces muy feliz cuando te veo mi amor</h3>
+                    <p>Tu sonrisa ilumina mis días</p>
+                  </div>
+                </div>
+              </div>
+                <div class="carousel-item">
+                <div class="memory-slide">
+                  <img
+                    src="Img/20.jpg"
+                    alt="Nuestro momento especial"
+                    class="memory-image"
+                  />
+                  <div class="memory-caption">
+                    <h3>Simplemente me gusta mucho y te amo mucho</h3>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#memoryCarousel"
+              data-bs-slide="prev"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#memoryCarousel"
+              data-bs-slide="next"
+            >
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección 3: Carta de Amor -->
+      <section class="letter-section">
+        <div class="container">
+          <h2 class="section-title">Una Carta Para Ti 💌</h2>
+          <div class="letter-container">
+            <div class="envelope" id="envelope">
+              <div class="envelope-top"></div>
+              <div class="envelope-body">
+                <div class="envelope-heart">❤️</div>
+                <p class="envelope-text">Haz click para abrir</p>
+              </div>
+            </div>
+
+            <div class="letter-paper" id="letterPaper" style="display: none">
+              <div class="letter-header">
+                <h3>Para mi amor...</h3>
+                <div class="letter-date">En tu día especial</div>
+              </div>
+              <div class="letter-content">
+                <p><strong>Mi vida,</strong></p>
+                <p>
+                  Desde el primer día que te vi, supe que eras especial. Cada
+                  risa, cada abrazo, cada momento contigo ha sido un regalo que
+                  atesoro en mi corazón.
+                </p>
+                <p>
+                  Eres mi sol en los días grises, mi refugio en las tormentas, y
+                  mi alegría en cada despertar. No hay palabras suficientes para
+                  expresar cuánto significas para mí.
+                </p>
+                <p>
+                  En tu cumpleaños, quiero que sepas que eres lo más hermoso que
+                  me ha pasado en la vida. Gracias por ser tú, por amarme y por
+                  hacer mi mundo más brillante.
+                  Y perdoname por lo errores que he tenido contigo y que te he
+                  echo.
+                  Yo no quiero hacer lastimar y quiero hacerte feliz con todo lo que te mereces.
+                  Quiero tener una vida contigo , feliz y llena de amor.
+                  Y tambien gracias por cuidarme en todo momento , cuando estas enojada conmigo 
+                  igual sigues ahi a mi lado. Apesar de mis errores.
+                  TE amo mucho Nicole , nunca quiero que te sientas sola , perdida o triste.
+                    Siempre estare a tu lado para apoyarte en todo lo que necesites.
+                  y de verdad te lo agradesco mucho todo lo que estas haciendo ahorita 
+                  eres muy fuerte y valiente.
+                  Te admiro mucho por eso.
+                  Y en este cumpleaños quiero que seas muy feliz y que todos tus sueños se hagan realidad.
+                  Talves no tengo mucho dinero pero te prometo que voy a trabajar duro para darte todo lo que te mereces.
+                    Porque tu eres mi mundo y mi vida.
+                  y perdon por no cuidarmey caer enfermo no pude hacer lo que queria para ti en tu cumpleaños.
+                    Pero prometo que el proximo año sera mejor y te dare todo lo que te mereces.
+                    solo te pido un poco de paciencia, se que puedo mejorar y lo hare por ti y por nosotros.
+                    TE AMO MUCHO NICOLE ARINA MARTINEZ LEON 🎂❤️
+                </p>
+                <p>
+                  <strong
+                    >Te amo más de lo que las palabras pueden expresar. ¡Feliz
+                    cumpleaños, mi amor! 🎂❤️</strong
+                  >
+                </p>
+                <div class="letter-signature">
+                  <p>Con todo mi amor,<br />Tu persona especial 💕</p>
+                </div>
+              </div>
+              <button class="close-letter" id="closeLetter">✖</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mensajes flotantes al hacer click -->
+    <div id="clickMessages" class="click-messages"></div>
+
+    <!-- Partículas de fondo -->
+    <div id="backgroundParticles" class="background-particles"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/heart-lock.js"></script>
+    <script src="js/time-counter.js"></script>
+    <script src="js/image-carousel.js"></script>
+    <script src="js/love-letter.js"></script>
+    <script src="js/click-messages.js"></script>
+    <script src="js/main-animations.js"></script>
+  </body>
+</html>

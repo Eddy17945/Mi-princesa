@@ -1,0 +1,363 @@
+/* Carta de amor con sobre animado */
+.letter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    position: relative;
+}
+
+/* Sobre de la carta */
+.envelope {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2));
+}
+
+.envelope:hover {
+    transform: translateY(-10px) scale(1.05);
+    filter: drop-shadow(0 20px 40px rgba(255, 107, 157, 0.3));
+}
+
+.envelope-body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    border-radius: 5px;
+    position: relative;
+    border: 2px solid var(--primary-pink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.envelope-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--primary-pink);
+    clip-path: polygon(0 0, 50% 70%, 100% 0);
+    transition: all 0.4s ease;
+    z-index: 10;
+    transform-origin: top center;
+}
+
+.envelope.opening .envelope-top {
+    transform: rotateX(180deg);
+    background: var(--secondary-pink);
+}
+
+.envelope-heart {
+    font-size: 3rem;
+    animation: heartPulse 1.5s infinite;
+    color: var(--heart-red);
+    text-shadow: 0 0 20px rgba(233, 30, 99, 0.5);
+}
+
+@keyframes heartPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        filter: brightness(1.2);
+    }
+}
+
+.envelope-text {
+    font-size: 1.1rem;
+    color: var(--deep-pink);
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+    font-style: italic;
+}
+
+/* Papel de la carta */
+.letter-paper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 90%;
+    max-width: 600px;
+    height: auto;
+    max-height: 80vh;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    opacity: 0;
+    border: 3px solid var(--primary-pink);
+}
+
+.letter-paper.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.letter-header {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.letter-header::before {
+    content: '💕';
+    position: absolute;
+    top: 1rem;
+    left: 2rem;
+    font-size: 2rem;
+    opacity: 0.7;
+    animation: float 3s ease-in-out infinite;
+}
+
+.letter-header::after {
+    content: '💕';
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    font-size: 2rem;
+    opacity: 0.7;
+    animation: float 3s ease-in-out infinite 1.5s;
+}
+
+.letter-header h3 {
+    font-size: 2rem;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.letter-date {
+    font-size: 1rem;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.letter-content {
+    padding: 2rem;
+    line-height: 1.8;
+    color: #333;
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: 'Georgia', serif;
+}
+
+.letter-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.letter-content::-webkit-scrollbar-thumb {
+    background: var(--primary-pink);
+    border-radius: 10px;
+}
+
+.letter-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+.letter-content strong {
+    color: var(--deep-pink);
+    font-weight: 700;
+}
+
+.letter-signature {
+    margin-top: 2rem;
+    text-align: right;
+    font-style: italic;
+    color: var(--deep-pink);
+    border-top: 2px solid var(--soft-pink);
+    padding-top: 1rem;
+}
+
+/* Botón de cerrar carta */
+.close-letter {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    color: var(--deep-pink);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-letter:hover {
+    background: var(--primary-pink);
+    color: white;
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+}
+
+/* Efectos de partículas alrededor de la carta */
+.letter-paper::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    right: -50px;
+    bottom: -50px;
+    background-image: 
+        radial-gradient(2px 2px at 30px 40px, var(--soft-pink), transparent),
+        radial-gradient(1px 1px at 80px 20px, var(--primary-pink), transparent),
+        radial-gradient(1px 1px at 120px 60px, var(--soft-pink), transparent),
+        radial-gradient(2px 2px at 160px 30px, var(--primary-pink), transparent);
+    background-size: 200px 200px;
+    animation: sparkleAnimation 4s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes sparkleAnimation {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 200px 200px;
+    }
+}
+
+/* Animación de entrada de la carta */
+@keyframes letterAppear {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotateY(90deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1) rotateY(45deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+.letter-paper.animating {
+    animation: letterAppear 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Corazones flotantes alrededor del sobre */
+.envelope::after {
+    content: '💖 💕 💗';
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    right: -20px;
+    font-size: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    animation: floatingHearts 3s ease-in-out infinite;
+}
+
+.envelope:hover::after {
+    opacity: 0.8;
+    top: -40px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .envelope {
+        width: 250px;
+        height: 160px;
+    }
+    
+    .envelope-heart {
+        font-size: 2.5rem;
+    }
+    
+    .envelope-text {
+        font-size: 1rem;
+    }
+    
+    .letter-paper {
+        width: 95%;
+        max-height: 85vh;
+    }
+    
+    .letter-header {
+        padding: 1.5rem;
+    }
+    
+    .letter-header h3 {
+        font-size: 1.5rem;
+    }
+    
+    .letter-content {
+        padding: 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .letter-content p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        width: 220px;
+        height: 140px;
+    }
+    
+    .envelope-heart {
+        font-size: 2rem;
+    }
+    
+    .envelope-text {
+        font-size: 0.9rem;
+    }
+    
+    .letter-header {
+        padding: 1rem;
+    }
+    
+    .letter-header h3 {
+        font-size: 1.3rem;
+    }
+    
+    .letter-content {
+        padding: 1rem;
+        max-height: 350px;
+    }
+    
+    .letter-content p {
+        font-size: 0.95rem;
+    }
+    
+    .close-letter {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}

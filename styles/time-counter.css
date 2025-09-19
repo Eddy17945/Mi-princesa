@@ -1,0 +1,267 @@
+/* Contador de tiempo juntos */
+.time-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    position: relative;
+}
+
+.couple-silhouette {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: float 3s ease-in-out infinite;
+}
+
+.couple-silhouette::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    animation: rotate 8s linear infinite;
+}
+
+.couple-silhouette::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shine 2s infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 600px;
+}
+
+.time-item {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem 1rem;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.time-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.time-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+    border-color: var(--primary-pink);
+}
+
+.time-item:hover::before {
+    left: 100%;
+}
+
+.time-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-pink);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.time-label {
+    font-size: 0.9rem;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+}
+
+/* Efectos especiales para números que cambian */
+.time-number.updating {
+    animation: numberChange 0.5s ease;
+}
+
+@keyframes numberChange {
+    0% {
+        transform: scale(1);
+        color: var(--primary-pink);
+    }
+    50% {
+        transform: scale(1.2);
+        color: #ffd700;
+        text-shadow: 0 0 20px #ffd700;
+    }
+    100% {
+        transform: scale(1);
+        color: var(--primary-pink);
+    }
+}
+
+/* Corazones flotantes alrededor del contador */
+.time-display::before,
+.time-display::after {
+    content: '💕';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.7;
+    animation: floatingHearts 4s ease-in-out infinite;
+}
+
+.time-display::before {
+    top: -2rem;
+    left: 2rem;
+    animation-delay: 0s;
+}
+
+.time-display::after {
+    bottom: -2rem;
+    right: 2rem;
+    animation-delay: 2s;
+}
+
+@keyframes floatingHearts {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.7;
+    }
+    25% {
+        transform: translateY(-20px) rotate(10deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-10px) rotate(-5deg);
+        opacity: 0.8;
+    }
+    75% {
+        transform: translateY(-30px) rotate(15deg);
+        opacity: 1;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .time-display {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .time-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 500px;
+    }
+    
+    .couple-silhouette {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .couple-silhouette::before {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .time-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        max-width: 400px;
+    }
+    
+    .time-item {
+        padding: 1.5rem 0.8rem;
+    }
+    
+    .time-number {
+        font-size: 2rem;
+    }
+    
+    .time-label {
+        font-size: 0.8rem;
+    }
+    
+    .couple-silhouette {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .couple-silhouette::before {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .time-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        max-width: 300px;
+    }
+    
+    .time-item {
+        padding: 1rem 0.5rem;
+    }
+    
+    .time-number {
+        font-size: 1.8rem;
+    }
+    
+    .time-display {
+        gap: 1.5rem;
+    }
+}

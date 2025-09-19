@@ -1,0 +1,268 @@
+/* Corazón pixelado con candado */
+.heart-lock-pixel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.pixel-heart-lock {
+    width: 300px;
+    height: 260px;
+    position: relative;
+    margin: 2rem auto;
+    animation: heartBeat 1.5s infinite;
+}
+
+/* Crear el corazón pixelado usando box-shadow */
+.pixel-heart-lock::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--heart-red);
+    box-shadow:
+        /* Fila 1 */
+        -60px 0 0 var(--heart-red), -40px 0 0 var(--heart-red), -20px 0 0 var(--heart-red),
+        20px 0 0 var(--heart-red), 40px 0 0 var(--heart-red), 60px 0 0 var(--heart-red),
+        
+        /* Fila 2 */
+        -80px 20px 0 var(--heart-red), -60px 20px 0 var(--heart-red), -40px 20px 0 var(--heart-red), 
+        -20px 20px 0 var(--heart-red), 0px 20px 0 var(--heart-red), 20px 20px 0 var(--heart-red), 
+        40px 20px 0 var(--heart-red), 60px 20px 0 var(--heart-red), 80px 20px 0 var(--heart-red),
+        
+        /* Fila 3 */
+        -80px 40px 0 var(--heart-red), -60px 40px 0 var(--heart-red), -40px 40px 0 var(--heart-red), 
+        -20px 40px 0 var(--heart-red), 0px 40px 0 var(--heart-red), 20px 40px 0 var(--heart-red), 
+        40px 40px 0 var(--heart-red), 60px 40px 0 var(--heart-red), 80px 40px 0 var(--heart-red),
+        
+        /* Fila 4 */
+        -80px 60px 0 var(--heart-red), -60px 60px 0 var(--heart-red), -40px 60px 0 var(--heart-red), 
+        -20px 60px 0 var(--heart-red), 0px 60px 0 var(--heart-red), 20px 60px 0 var(--heart-red), 
+        40px 60px 0 var(--heart-red), 60px 60px 0 var(--heart-red), 80px 60px 0 var(--heart-red),
+        
+        /* Fila 5 */
+        -60px 80px 0 var(--heart-red), -40px 80px 0 var(--heart-red), -20px 80px 0 var(--heart-red), 
+        0px 80px 0 var(--heart-red), 20px 80px 0 var(--heart-red), 40px 80px 0 var(--heart-red), 
+        60px 80px 0 var(--heart-red),
+        
+        /* Fila 6 */
+        -40px 100px 0 var(--heart-red), -20px 100px 0 var(--heart-red), 
+        0px 100px 0 var(--heart-red), 20px 100px 0 var(--heart-red), 40px 100px 0 var(--heart-red),
+        
+        /* Fila 7 */
+        -20px 120px 0 var(--heart-red), 0px 120px 0 var(--heart-red), 20px 120px 0 var(--heart-red),
+        
+        /* Fila 8 (punta) */
+        0px 140px 0 var(--heart-red);
+}
+
+/* Animación del corazón */
+@keyframes heartBeat {
+    0%, 50%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 20px rgba(233, 30, 99, 0.5));
+    }
+    25% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 30px rgba(233, 30, 99, 0.8));
+    }
+}
+
+/* Contenedor de números de la fecha */
+.lock-numbers {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.number-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.number-btn {
+    width: 60px;
+    height: 60px;
+    border: none;
+    background: linear-gradient(145deg, #ff6b9d, #d63384);
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.number-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%);
+}
+
+.number-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.5);
+}
+
+.number-btn:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.number-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 107, 157, 0.4);
+}
+
+.number-separator {
+    font-size: 2rem;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Botón de desbloqueo */
+.unlock-btn {
+    background: linear-gradient(145deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.unlock-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.unlock-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.5);
+}
+
+.unlock-btn:hover::before {
+    left: 100%;
+}
+
+.unlock-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Efectos especiales */
+.unlock-btn.success {
+    background: linear-gradient(145deg, #ffc107, #fd7e14);
+    animation: successPulse 0.5s ease;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Error en fecha */
+.number-btn.error {
+    animation: shake 0.5s ease;
+    background: linear-gradient(145deg, #dc3545, #c82333);
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .pixel-heart-lock {
+        width: 250px;
+        height: 220px;
+    }
+    
+    .pixel-heart-lock::before {
+        width: 16px;
+        height: 16px;
+        box-shadow:
+            /* Versión reducida del corazón para móvil */
+            -48px 0 0 var(--heart-red), -32px 0 0 var(--heart-red), -16px 0 0 var(--heart-red),
+            16px 0 0 var(--heart-red), 32px 0 0 var(--heart-red), 48px 0 0 var(--heart-red),
+            -64px 16px 0 var(--heart-red), -48px 16px 0 var(--heart-red), -32px 16px 0 var(--heart-red), 
+            -16px 16px 0 var(--heart-red), 0px 16px 0 var(--heart-red), 16px 16px 0 var(--heart-red), 
+            32px 16px 0 var(--heart-red), 48px 16px 0 var(--heart-red), 64px 16px 0 var(--heart-red),
+            -64px 32px 0 var(--heart-red), -48px 32px 0 var(--heart-red), -32px 32px 0 var(--heart-red), 
+            -16px 32px 0 var(--heart-red), 0px 32px 0 var(--heart-red), 16px 32px 0 var(--heart-red), 
+            32px 32px 0 var(--heart-red), 48px 32px 0 var(--heart-red), 64px 32px 0 var(--heart-red),
+            -48px 48px 0 var(--heart-red), -32px 48px 0 var(--heart-red), -16px 48px 0 var(--heart-red), 
+            0px 48px 0 var(--heart-red), 16px 48px 0 var(--heart-red), 32px 48px 0 var(--heart-red), 
+            48px 48px 0 var(--heart-red),
+            -32px 64px 0 var(--heart-red), -16px 64px 0 var(--heart-red), 
+            0px 64px 0 var(--heart-red), 16px 64px 0 var(--heart-red), 32px 64px 0 var(--heart-red),
+            -16px 80px 0 var(--heart-red), 0px 80px 0 var(--heart-red), 16px 80px 0 var(--heart-red),
+            0px 96px 0 var(--heart-red);
+    }
+    
+    .lock-numbers {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .number-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .unlock-btn {
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+    }
+}
